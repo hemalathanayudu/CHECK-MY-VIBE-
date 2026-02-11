@@ -1,0 +1,288 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0a0a2e 0%, #1a1a4e 50%, #2d1b69 100%);
+    color: white;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+
+/* ── HEADER ── */
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 3.5rem;
+    background: linear-gradient(90deg, #00d4ff, #ff00ff, #ffcc00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 5px;
+}
+
+.header p {
+    color: #888;
+    margin-top: 8px;
+    font-size: 1.1rem;
+}
+
+/* ── INPUT ── */
+.input-section {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.input-section input {
+    padding: 15px 25px;
+    font-size: 1.3rem;
+    border: 2px solid #00d4ff;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.05);
+    color: white;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    outline: none;
+    transition: all 0.3s;
+}
+
+.input-section input:focus {
+    border-color: #ff00ff;
+    box-shadow: 0 0 20px rgba(255, 0, 255, 0.3);
+}
+
+.input-section input::placeholder {
+    color: #666;
+}
+
+.input-section button {
+    display: block;
+    margin: 15px auto 0;
+    padding: 14px 40px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, #00d4ff, #ff00ff);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.input-section button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+}
+
+/* ── RESULT CARD ── */
+.result-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid;
+    border-radius: 20px;
+    padding: 30px;
+    animation: slideUp 0.6s ease;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── PERSONALITY ── */
+.personality-section {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.personality-emoji {
+    font-size: 4rem;
+    margin-bottom: 10px;
+}
+
+.personality-title {
+    font-size: 1rem;
+    letter-spacing: 3px;
+    margin-bottom: 5px;
+}
+
+.personality-type {
+    font-size: 2.5rem;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+/* ── VIBE SCORE ── */
+.vibe-section {
+    margin-bottom: 25px;
+}
+
+.vibe-section h3 {
+    text-align: center;
+    color: #888;
+    font-size: 0.85rem;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.vibe-bar-container {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50px;
+    overflow: hidden;
+    height: 35px;
+}
+
+.vibe-bar {
+    height: 100%;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.9rem;
+    animation: fillBar 1.5s ease;
+}
+
+@keyframes fillBar {
+    from { width: 0% !important; }
+}
+
+/* ── ROAST ── */
+.roast-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.roast, .compliment {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.roast h3 {
+    color: #ff4444;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.compliment h3 {
+    color: #00ff88;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.roast p, .compliment p {
+    color: #ccc;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* ── SPIRIT ANIMAL ── */
+.spirit-section {
+    margin-bottom: 25px;
+}
+
+.spirit-section h3 {
+    text-align: center;
+    color: #888;
+    font-size: 0.85rem;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.spirit-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 15px 20px;
+    border-radius: 12px;
+}
+
+.spirit-emoji {
+    font-size: 2.5rem;
+}
+
+.spirit-card strong {
+    font-size: 1.2rem;
+    color: #00d4ff;
+}
+
+.spirit-card p {
+    color: #999;
+    font-size: 0.9rem;
+    margin-top: 3px;
+}
+
+/* ── MOTTO ── */
+.motto-section {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.motto-section h3 {
+    color: #888;
+    font-size: 0.85rem;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.motto-text {
+    font-size: 1.3rem;
+    font-style: italic;
+    color: #ffcc00;
+    line-height: 1.6;
+}
+
+/* ── ACTIONS ── */
+.action-section {
+    text-align: center;
+}
+
+.try-again-btn {
+    display: inline-block;
+    padding: 12px 30px;
+    background: transparent;
+    border: 2px solid #00d4ff;
+    color: #00d4ff;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: all 0.3s;
+}
+
+.try-again-btn:hover {
+    background: #00d4ff;
+    color: #0a0a2e;
+}
+
+/* ── FOOTER ── */
+.footer {
+    text-align: center;
+    margin-top: 30px;
+    color: #444;
+    font-size: 0.8rem;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 500px) {
+    .header h1 { font-size: 2.5rem; }
+    .personality-type { font-size: 1.8rem; }
+    .roast-section { grid-template-columns: 1fr; }
+}

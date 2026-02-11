@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe Check</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- HEADER -->
+        <div class="header">
+            <h1>VIBE CHECK</h1>
+            <p>Enter your name and discover your true personality</p>
+        </div>
+
+        <!-- INPUT FORM -->
+        <form method="POST" class="input-section">
+            <input 
+                type="text" 
+                name="name" 
+                placeholder="Type your name..." 
+                required
+                autocomplete="off"
+                maxlength="30"
+            >
+            <button type="submit">CHECK MY VIBE</button>
+        </form>
+
+        <!-- RESULTS -->
+        {% if result %}
+        <div class="result-card" style="border-color: {{ result.personality.color }}">
+
+            <!-- Personality Type -->
+            <div class="personality-section">
+                <div class="personality-emoji">{{ result.personality.emoji }}</div>
+                <h2 class="personality-title" style="color: {{ result.personality.color }}">
+                    {{ result.name.upper() }}, YOU ARE...
+                </h2>
+                <h1 class="personality-type" style="color: {{ result.personality.color }}">
+                    {{ result.personality.title }}
+                </h1>
+            </div>
+
+            <!-- Vibe Score -->
+            <div class="vibe-section">
+                <h3>VIBE SCORE</h3>
+                <div class="vibe-bar-container">
+                    <div class="vibe-bar" style="width: {{ result.vibe_score }}%; background: {{ result.personality.color }}">
+                        {{ result.vibe_score }}%
+                    </div>
+                </div>
+            </div>
+
+            <!-- Roast + Compliment -->
+            <div class="roast-section">
+                <div class="roast">
+                    <h3>Your Roast</h3>
+                    <p>{{ result.roast }}</p>
+                </div>
+                <div class="compliment">
+                    <h3>But Also...</h3>
+                    <p>{{ result.compliment }}</p>
+                </div>
+            </div>
+
+            <!-- Spirit Animal -->
+            <div class="spirit-section">
+                <h3>SPIRIT ANIMAL</h3>
+                <div class="spirit-card">
+                    <span class="spirit-emoji">{{ result.spirit.emoji }}</span>
+                    <div>
+                        <strong>{{ result.spirit.animal }}</strong>
+                        <p>{{ result.spirit.reason }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Life Motto -->
+            <div class="motto-section">
+                <h3>YOUR LIFE MOTTO</h3>
+                <p class="motto-text">"{{ result.motto }}"</p>
+            </div>
+
+            <!-- Share / Try Again -->
+            <div class="action-section">
+                <a href="/" class="try-again-btn">Try Another Name</a>
+            </div>
+
+        </div>
+        {% endif %}
+
+        <!-- FOOTER -->
+        <div class="footer">
+            <p>Built with Python Flask | For educational purposes only | 100% fun, 0% accurate</p>
+        </div>
+
+    </div>
+
+</body>
+</html>
